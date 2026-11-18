@@ -1,0 +1,41 @@
+# Local secrets: ignore rules do not block an agent from reading files.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Machine-local agent configuration and private scratch notes
+.codex/config.local.toml
+.claude/settings.local.json
+CLAUDE.local.md
+.local/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+
+# Common generated dependencies, caches and build output
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.next/
+.nuxt/
+coverage/
+dist/
+build/
+*.log
+
+# Keep dependency lockfiles, migrations and shared editor/agent config tracked.
+# Adapt these patterns to the actual project; no blanket .github/ or .codex/ ignore.
