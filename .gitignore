@@ -1,4 +1,4 @@
-# Local secrets: ignore rules do not block an agent from reading files.
+# 本地秘密：忽略规则不会阻止代理读取文件。
 .env
 .env.*
 !.env.example
@@ -8,20 +8,20 @@
 *.p12
 *.pfx
 
-# Machine-local agent configuration and private scratch notes
+# 本机代理配置与临时记录
 .codex/config.local.toml
 .claude/settings.local.json
 CLAUDE.local.md
 .local/
 
-# OS / editor files
+# 系统与编辑器产物
 .DS_Store
 Thumbs.db
 Desktop.ini
 *.swp
 *.swo
 
-# Common generated dependencies, caches and build output
+# 常见依赖、缓存与构建产物；按项目调整。
 node_modules/
 .venv/
 venv/
@@ -37,5 +37,4 @@ dist/
 build/
 *.log
 
-# Keep dependency lockfiles, migrations and shared editor/agent config tracked.
-# Adapt these patterns to the actual project; no blanket .github/ or .codex/ ignore.
+# 保留依赖锁文件、迁移和共享配置，不整体忽略 .github/ 或 .codex/。
