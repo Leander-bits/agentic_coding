@@ -1,38 +1,38 @@
-# Agentic Coding 通用模板
+# Agentic Coding Project Template
 
-简体中文 | [English](README.en.md)
+## Introduction
 
-## 介绍
+A shared template for Codex and GitHub Copilot. It defines how to organize code, check results, and ask for permission. Describe requirements and confirm decisions in chat. The AI writes the code and maintains the related docs.
 
-供 Codex 与 GitHub Copilot 共用的项目模板：统一开发规则、代码组织、验证和授权边界。你用对话提出需求和确认方案，AI 负责代码及相关文档的填写与维护。
+Write prompts in English or Chinese. The AI writes project files in English. The [prompt guide](docs/PROMPTS.md) offers both languages in one file.
 
-通用规则适用于不同技术栈；Python 项目额外遵循流程函数、禁止嵌套函数、`main()` 入口及按复杂度拆文件的约定。两种工具使用同一份核心规则，由脚本生成 Copilot 副本。
+The template supports different stacks. Its rules keep workflow functions, shared helpers, and a clear Python `main()` entry point at the appropriate level and forbid nested function definitions. Simple Python projects can use one file. Complex projects split code by responsibility. A script generates the Copilot copy from the shared rules.
 
-开始项目及后续改动，按 [分步提示词](docs/PROMPTS.md) 操作。上传与复用见 [GitHub 指南](docs/GITHUB.md)，设计依据见 [参考资料](docs/REFERENCES.md)。模板采用 [MIT 许可证](LICENSE)。规则是工作约定，不能替代客户端权限、沙箱和 CI。
+See the [GitHub guide](docs/GITHUB.md) for uploading and reuse and the [references](docs/REFERENCES.md) for the sources. The template uses the [MIT license](LICENSE). Client permissions, sandboxing, and CI enforce their own controls.
 
-## 结构
+## Structure
 
 ```text
 .
-├── AGENTS.md                         # 核心规则的唯一维护源
-├── README.md / README.en.md          # 中文 / 英文介绍，链接切换
-├── LICENSE                          # MIT
-├── .editorconfig                    # 编码、缩进和换行
-├── .gitattributes                   # Git 文本换行
-├── .gitignore                       # 本地秘密和生成文件
+├── AGENTS.md                         # Source for the core rules
+├── README.md                         # Project overview
+├── LICENSE                           # MIT
+├── .editorconfig                     # Encoding, indentation, and line endings
+├── .gitattributes                    # Git text line endings
+├── .gitignore                        # Local secrets and generated files
 ├── .github/
-│   ├── copilot-instructions.md      # AI 从 AGENTS.md 生成
-│   ├── pull_request_template.md     # PR 目的、验证和风险
-│   └── workflows/template-checks.yml # 检查两份规则一致
-├── scripts/sync_instructions.py     # 改规则时由 AI 执行
+│   ├── copilot-instructions.md       # Generated from AGENTS.md
+│   ├── pull_request_template.md      # PR goal, checks, and risks
+│   └── workflows/template-checks.yml # Checks that both rule files match
+├── scripts/sync_instructions.py      # Run after changing the core rules
 └── docs/
-    ├── PROMPTS.md                   # 新项目、测试、修复和迭代提示词
-    ├── PROJECT.md                   # 项目目标、范围和约束
-    ├── DEVELOPMENT.md               # 实际命令、环境和验证
-    ├── ARCHITECTURE.md              # 入口、结构和重要决策
-    ├── TASK_TEMPLATE.md             # 复杂任务记录模板
-    ├── GITHUB.md                    # 上传与创建新项目
-    └── REFERENCES.md                # 来源与设计取舍
+    ├── PROMPTS.md                    # English and Chinese prompts
+    ├── PROJECT.md                    # Goals, scope, and limits
+    ├── DEVELOPMENT.md                # Actual commands, setup, and checks
+    ├── ARCHITECTURE.md                # Entry point, structure, and decisions
+    ├── TASK_TEMPLATE.md              # Record for complex tasks
+    ├── GITHUB.md                     # Upload and start a new project
+    └── REFERENCES.md                 # Sources and design choices
 ```
 
-尚未预设应用目录或技术栈。AI 在实现项目时确定单文件或多文件结构，必要时创建 `docs/tasks/` 保存任务记录。
+Choose the app stack and layout as part of the project. The AI creates `docs/tasks/` when it needs to record a complex task.

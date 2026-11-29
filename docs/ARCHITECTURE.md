@@ -1,31 +1,31 @@
-# 结构与重要决策
+# Structure and major decisions
 
-状态：尚未定义应用架构。由 AI 随代码维护实际结构，不把提议写成已实现。
+Status: The app architecture is still open. Keep this document in English and update it as the code changes. Clearly label proposed designs.
 
-## 当前模板
+## Current template
 
-- `AGENTS.md` 是核心规则源，`scripts/sync_instructions.py` 生成 `.github/copilot-instructions.md`，CI 只比较两份内容。
-- `docs/PROJECT.md` 保存需求，`docs/DEVELOPMENT.md` 保存环境和实际命令，`docs/PROMPTS.md` 提供分步提示词。
-- 复杂任务按 `docs/TASK_TEMPLATE.md` 在 `docs/tasks/` 建记录；不要求为每个小改动建文件。
+- `AGENTS.md` holds the core rules. `scripts/sync_instructions.py` generates `.github/copilot-instructions.md`. CI compares the two versions.
+- `docs/PROJECT.md` holds requirements, `docs/DEVELOPMENT.md` holds environment details and actual commands, and `docs/PROMPTS.md` provides step-by-step prompts.
+- For complex tasks, create a record in `docs/tasks/` using `docs/TASK_TEMPLATE.md`. Small changes can stay in chat.
 
-## 应用结构
+## App structure
 
-初始化项目时由 AI 补齐以下内容：
+Fill in the relevant details when setting up the app.
 
-| 项目项 | 应记录的内容 |
+| Item | What to record |
 | --- | --- |
-| 单文件或多文件 | 简单 Python 项目优先单 `.py`；复杂项目按职责分文件，说明理由 |
-| 主入口 | Python 可执行程序由 `if __name__ == "__main__":` 调用 `main()`；其他技术栈使用标准入口 |
-| 功能块 | 主要流程函数、顺序、输入输出及可复用辅助函数，不在函数内部定义函数 |
-| 模块关系 | 实际文件、职责、依赖方向；class 或抽象类只在有实际收益时使用 |
-| 数据与接口 | 外部系统、数据流、契约、信任边界、失败处理和兼容性 |
-| 特殊文件 | 生成文件来源及重建方法；局部规则有必要时再添加并明确读取 |
+| One file or several | Prefer a single `.py` file for a simple Python project. Split complex projects by responsibility and explain why. |
+| Entry point | A Python program calls `main()` under `if __name__ == "__main__":`. Use the standard entry point for other stacks. |
+| Workflows | List the main functions, their order, inputs, outputs, and reusable helpers. Keep functions out of other functions. |
+| Module relationships | List the files, what each does, and which modules depend on which. Use classes or abstract classes where they help. |
+| Data and interfaces | Describe external systems, data flow, contracts, trust boundaries, failure handling, and compatibility. |
+| Special files | Explain where generated files come from and how to regenerate them. Add local rules when needed and read them explicitly. |
 
-## 重要决策
+## Major decisions
 
-目前没有应用决策。只记录长期有影响的取舍，避免为日常改动增加文档负担。
+There are no app decisions yet. Record choices with a lasting impact. Keep day-to-day changes out of this table.
 
-| 日期 / 状态 | 问题与约束 | 决定及理由 | 替代方案、影响与验证 |
+| Date and status | Problem and limits | Decision and reason | Other options, impact, and checks |
 | --- | --- | --- | --- |
 
-改变决定时保留原因并记录替代关系，同时更新上方当前结构。记录明显变长时再拆成单独文档。
+When a decision changes, keep its original reason and record what replaced it. Update the current structure above. Move decisions to a separate document if this section grows too long.

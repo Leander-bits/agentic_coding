@@ -1,40 +1,40 @@
-# 环境、命令与验证
+# Environment, commands, and checks
 
-由 AI 根据真实配置和执行结果维护。命令默认从仓库根目录执行；不得把建议、示例或未运行的命令写成已验证。
+Keep this document in English. Record the actual config and results. Run commands from the repo root unless stated otherwise. Mark proposed, sample, and untried commands as such.
 
-## 模板维护
+## Template maintenance
 
-保留同步脚本是为了防止 Codex 与 Copilot 的核心规则不一致。仅需 Python 3.11+ 标准库，不决定应用技术栈。
+The sync script keeps the Codex and Copilot rules in sync. It needs Python 3.11+ and the standard library. The app can use any suitable stack.
 
-| 场景 | 由谁执行 | 命令 |
+| When | Who runs it | Command |
 | --- | --- | --- |
-| 修改 AGENTS.md 后生成 Copilot 副本 | AI | `python scripts/sync_instructions.py` |
-| 生成后核对，或 CI 检查一致性 | AI / CI | `python scripts/sync_instructions.py --check` |
+| Generate the Copilot copy after editing AGENTS.md | AI | `python scripts/sync_instructions.py` |
+| Check the copy after generation or during CI | AI / CI | `python scripts/sync_instructions.py --check` |
 
-普通功能需求、代码和项目文档变更不需要运行生成命令；用户无需手动同步。`--check` 不写文件。若本机命令名为 `python3`，相应替换。
+Run the generator only when the rules change. The `--check` option only reads files. Use `python3` if that is the command on your machine.
 
-现有工作流 `.github/workflows/template-checks.yml` 仅检查规则一致性，不检查应用行为、秘密或授权。应用的检查与 CI 在确定技术栈后由 AI 补充。
+The workflow in `.github/workflows/template-checks.yml` checks only that the rules match. Add app checks and CI after choosing the stack.
 
-## 应用环境与命令
+## App environment and commands
 
-当前没有应用代码、应用依赖或业务测试。AI 初始化项目后填写实际版本、配置、启动顺序和下面适用的命令，不适用项删除或注明。
+There is no app code, app dependency, or app test yet. After setting up the project, record actual versions, config, startup order, and relevant commands. Remove entries that do not apply or mark them as such.
 
-| 用途 | 实际命令 | 前提 / 副作用 | 最近验证结果 |
+| Purpose | Actual command | Prerequisites or side effects | Last result |
 | --- | --- | --- | --- |
-| 安装依赖 | 尚未配置 | 待确定 | 未执行 |
-| 本地启动 | 尚未配置 | 待确定 | 未执行 |
-| 格式、静态或类型检查 | 尚未配置 | 待确定 | 未执行 |
-| 相关测试 / 完整测试 | 尚未配置 | 待确定 | 未执行 |
-| 构建、集成测试或迁移 | 尚未配置 | 待确定 | 未执行 |
+| Install dependencies | Not set up | Pending | Not run |
+| Start locally | Not set up | Pending | Not run |
+| Formatting, static, or type checks | Not set up | Pending | Not run |
+| Relevant tests or full test suite | Not set up | Pending | Not run |
+| Build, integration tests, or migrations | Not set up | Pending | Not run |
 
-需要环境变量时，由 AI 创建无真实秘密的 `.env.example`，记录变量名、用途和安全配置方式。真实凭证保留在本地或秘密存储中，外部调用和数据写入遵循任务授权。
+When environment variables are needed, create an `.env.example` with no real secrets. Explain each variable and how to set it safely. Keep real credentials local or in a secret store. Follow the task's permissions for external calls and writes.
 
-## 验证要求
+## Verification requirements
 
-- 改动前按风险获取基线，改动后运行受影响的检查；正常、边界和失败路径按需覆盖。
-- 最小功能交付前，从用户实际使用的入口运行每条约定的核心流程。记录前提、运行步骤、样例输入和实际输出，并核对结果结构与内容。未运行或未通过的核心流程应标为未完成。
-- 缺陷尽量先复现再修复，回归测试应能捕捉原问题；不降低有效检查来制造通过。
-- 文档变更核对事实、链接和差异；界面变更检查实际页面与必要状态。
-- 报告实际命令、结果、既存失败和未验证项。涉及真实服务、费用或生产数据时先确认范围。
+- Run baseline checks based on risk and rerun affected checks after edits. Cover normal, edge, and failure cases as needed.
+- Before delivering a minimum working feature, run each agreed core workflow through the user's entry point. Record prerequisites, steps, sample input, and actual output. Check the result's structure and content. Mark workflows that failed or did not run as incomplete.
+- Reproduce bugs before fixing them when possible. A regression test should catch the original bug. Keep valid checks in place.
+- For docs, check facts, links, and the diff. For UI changes, check the actual page and relevant states.
+- Report commands you ran, actual results, existing failures, and anything left unchecked. Confirm the allowed scope before using live services, incurring costs, or accessing production data.
 
-应用 CI 应使用测试资源和最小权限。需要合并门禁时另行配置远端保护，工作流文件本身不等于门禁。
+Use test resources and minimum permissions in app CI. Configure remote protection separately if checks should block merges.

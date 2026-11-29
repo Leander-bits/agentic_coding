@@ -1,25 +1,25 @@
-# 项目目标与约束
+# Project goals and limits
 
-状态：通用模板，尚未定义具体应用。以下内容由 AI 根据对话填写；未知项保持未知，建议与已确认决定分开记录。
+Status: This is a general template. No app has been defined yet. Fill this in in English using the discussion with the user. Mark unknowns as pending and keep proposals separate from confirmed decisions.
 
-## 需求
+## Requirements
 
-| 项目项 | 当前内容 |
+| Item | Current details |
 | --- | --- |
-| 项目名称与一句话介绍 | 待确定 |
-| 目标用户与核心问题 | 待确定 |
-| 第一版必须完成的流程 | 待确定 |
-| 明确不做的功能 | 待确定 |
-| 可检查的验收条件 | 待确定 |
+| Project name and one-line description | Pending |
+| Target users and the main problem | Pending |
+| Workflows the first version must support | Pending |
+| Features outside the scope | Pending |
+| Acceptance criteria we can check | Pending |
 
-## 约束
+## Limits
 
-| 项目项 | 当前内容 |
+| Item | Current details |
 | --- | --- |
-| 项目类型、技术栈与目标平台 | 待确定 |
-| 运行时、包管理器与锁文件 | 待确定 |
-| 外部服务、数据存储与敏感数据 | 待确定 |
-| 性能、预算、兼容性与界面要求 | 待确定；不适用则注明 |
-| 环境、允许的操作范围与项目特例 | 默认遵循 AGENTS.md；特例待确认 |
+| Project type, tools, and target platform | Pending |
+| Runtime, package manager, and lockfile | Pending |
+| External services, data storage, and sensitive data | Pending |
+| Performance, budget, compatibility, and UI needs | Pending or not applicable |
+| Environments, allowed actions, and project exceptions | Follow AGENTS.md by default. Confirm any exceptions. |
 
-项目事实在此维护，具体目录与决策记录在 [ARCHITECTURE.md](ARCHITECTURE.md)，命令在 [DEVELOPMENT.md](DEVELOPMENT.md)。一次任务的临时授权记入对话或任务记录，不自动扩展为长期授权。
+Keep project facts here, structure and decisions in [ARCHITECTURE.md](ARCHITECTURE.md), and commands in [DEVELOPMENT.md](DEVELOPMENT.md). Record temporary permission in the chat or task record. Its scope is limited to the task.

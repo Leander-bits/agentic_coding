@@ -1,36 +1,36 @@
-# 任务：待确定
+# Task: Pending
 
-复杂任务时由 AI 复制到 `docs/tasks/任务名.md` 并维护。小任务可只用对话；不要覆盖此模板来记录具体任务。
+For complex tasks, copy this template to `docs/tasks/task-name.md` and keep the record in English. Keep small tasks in chat. Write task details in the copy.
 
-状态：待开始
+Status: Not started
 
-## 目标与验收
+## Goal and acceptance criteria
 
-- 要解决的问题、期望行为：
-- 本次不做、必须保留的行为：
-- [ ] 正常流程：
-- [ ] 从用户入口输入样例后，结果结构和内容符合预期：
-- [ ] 边界与失败情况：
+- Problem and expected behavior:
+- Out of scope and behavior to keep:
+- [ ] Normal workflow:
+- [ ] A sample input through the user entry point produces the expected structure and content:
+- [ ] Edge and failure cases:
 
-## 计划与授权
+## Plan and permissions
 
-实现前在对话中报告完整计划。每开始或完成一个部分、计划有变化或遇到阻碍时，必须主动在对话中报告各部分的当前状态，并更新下表。
+Share the full plan in chat before implementation. Whenever a part starts or finishes, the plan changes, or work is blocked, report the status of all parts in chat and update the table.
 
-| 计划部分 | 验收条件 | 状态 | 结果或阻碍 |
+| Part | Acceptance criteria | Status | Result or blocker |
 | --- | --- | --- | --- |
-| 待拆分 | 待确定 | 尚未开始 | |
+| To be defined | Pending | Not started | |
 
-状态使用「尚未开始」「正在进行」「已完成」或「受阻」。
+Use these statuses: Not started, In progress, Done, or Blocked.
 
-- 已授权的动作、目标与范围：
-- 待确认问题及高影响操作的恢复方法：
+- Approved actions, targets, and scope:
+- Open questions and recovery steps for high-impact actions:
 
-## 验证与交接
+## Checks and handoff
 
-| 命令 / 人工检查 | 环境与前提 | 实际结果 |
+| Command or manual check | Environment and prerequisites | Actual result |
 | --- | --- | --- |
 
-- 已完成内容和关键文件：
-- 用户运行步骤、样例输入和实际输出：
-- 未验证项、原因、失败尝试的证据：
-- 剩余步骤与阻碍：
+- Completed work and key files:
+- Steps for the user, sample input, and actual output:
+- Unverified work, reasons, and evidence from failed attempts:
+- Remaining work and blockers:
